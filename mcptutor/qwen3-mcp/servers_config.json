@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "write": {
+      "command": "uv",
+      "args": [
+        "run",
+        "python",
+        "write_server.py"
+      ]
+    },
+    "weather": {
+      "command": "uv",
+      "args": [
+        "run",
+        "python",
+        "weather_server.py"
+      ]
+    }
+  }
+}

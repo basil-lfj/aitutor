@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI实验辅助工具</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <!-- Markdown和数学公式渲染库 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@5.2.0/github-markdown-light.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 侧边栏 -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="ri-robot-2-line"></i>
+                    <span>AI实验助手</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <ul class="nav-list">
+                    <li class="nav-item active" data-tab="chat">
+                        <i class="ri-chat-3-line"></i>
+                        <span>智能对话</span>
+                    </li>
+                    <li class="nav-item" data-tab="monitor">
+                        <i class="ri-dashboard-line"></i>
+                        <span>实验监控</span>
+                    </li>
+                    <li class="nav-item" data-tab="files">
+                        <i class="ri-folder-3-line"></i>
+                        <span>文件管理</span>
+                    </li>
+                    <li class="nav-item" data-tab="history">
+                        <i class="ri-history-line"></i>
+                        <span>历史记录</span>
+                    </li>
+                    <li class="nav-item" data-tab="settings">
+                        <i class="ri-settings-3-line"></i>
+                        <span>设置</span>
+                    </li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar">
+                        <i class="ri-user-3-line"></i>
+                    </div>
+                    <div class="user-info">
+                        <div class="username">用户</div>
+                        <div class="status">在线</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 智能对话界面 -->
+            <section id="chat" class="content-section active">
+                <header class="section-header">
+                    <h2>智能对话</h2>
+                    <div class="header-actions">
+                        <button class="btn-icon" title="新建对话">
+                            <i class="ri-add-line"></i>
+                        </button>
+                        <button class="btn-icon" title="清空对话">
+                            <i class="ri-delete-bin-line"></i>
+                        </button>
+                    </div>
+                </header>
+                <div class="chat-container">
+                    <div class="chat-messages">
+                        <div class="message ai-message">
+                            <div class="message-avatar">
+                                <i class="ri-robot-2-fill"></i>
+                            </div>
+                            <div class="message-content">
+                                <div class="message-text">
+                                    您好！我是AI实验助手，可以帮助您解决实验过程中的各种问题。请问有什么可以帮助您的吗？
+                                </div>
+                                <div class="message-time">10:30</div>
+                            </div>
+                        </div>
+                        <div class="message user-message">
+                            <div class="message-avatar">
+                                <i class="ri-user-3-fill"></i>
+                            </div>
+                            <div class="message-content">
+                                <div class="message-text">
+                                    我的Python代码出现了错误，能帮我看看吗？
+                                </div>
+                                <div class="message-time">10:32</div>
+                            </div>
+                        </div>
+                        <div class="message ai-message">
+                            <div class="message-avatar">
+                                <i class="ri-robot-2-fill"></i>
+                            </div>
+                            <div class="message-content">
+                                <div class="message-text">
+                                    当然可以！请将您的代码或错误信息发送给我，我会帮您分析问题并提供解决方案。
+                                </div>
+                                <div class="message-time">10:33</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-input-container">
+                        <div class="input-actions">
+                            <button class="btn-icon" title="上传文件">
+                                <i class="ri-attachment-line"></i>
+                            </button>
+                            <button class="btn-icon" title="语音输入">
+                                <i class="ri-mic-line"></i>
+                            </button>
+                        </div>
+                        <div class="chat-input">
+                            <textarea placeholder="输入您的问题..." rows="1"></textarea>
+                            <button class="send-btn">
+                                <i class="ri-send-plane-fill"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 实验监控界面 -->
+            <section id="monitor" class="content-section">
+                <header class="section-header">
+                    <h2>实验监控</h2>
+                    <div class="header-actions">
+                        <button class="btn-icon" title="刷新">
+                            <i class="ri-refresh-line"></i>
+                        </button>
+                        <button class="btn-icon" title="全屏">
+                            <i class="ri-fullscreen-line"></i>
+                        </button>
+                    </div>
+                </header>
+                <div class="monitor-container">
+                    <div class="monitor-grid">
+                        <div class="monitor-card">
+                            <div class="card-header">
+                                <h3>系统资源</h3>
+                                <i class="ri-cpu-line"></i>
+                            </div>
+                            <div class="card-content">
+                                <div class="resource-item">
+                                    <div class="resource-label">CPU使用率</div>
+                                    <div class="resource-value">45%</div>
+                                    <div class="progress-bar">
+                                        <div class="progress" style="width: 45%"></div>
+                                    </div>
+                                </div>
+                                <div class="resource-item">
+                                    <div class="resource-label">内存使用率</div>
+                                    <div class="resource-value">68%</div>
+                                    <div class="progress-bar">
+                                        <div class="progress" style="width: 68%"></div>
+                                    </div>
+                                </div>
+                                <div class="resource-item">
+                                    <div class="resource-label">磁盘使用率</div>
+                                    <div class="resource-value">32%</div>
+                                    <div class="progress-bar">
+                                        <div class="progress" style="width: 32%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="monitor-card">
+                            <div class="card-header">
+                                <h3>运行状态</h3>
+                                <i class="ri-activity-line"></i>
+                            </div>
+                            <div class="card-content">
+                                <div class="status-item">
+                                    <div class="status-indicator online"></div>
+                                    <div class="status-info">
+                                        <div class="status-label">Python环境</div>
+                                        <div class="status-value">正常运行</div>
+                                    </div>
+                                </div>
+                                <div class="status-item">
+                                    <div class="status-indicator online"></div>
+                                    <div class="status-info">
+                                        <div class="status-label">Jupyter服务</div>
+                                        <div class="status-value">端口8888</div>
+                                    </div>
+                                </div>
+                                <div class="status-item">
+                                    <div class="status-indicator warning"></div>
+                                    <div class="status-info">
+                                        <div class="status-label">数据库连接</div>
+                                        <div class="status-value">响应较慢</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="monitor-card">
+                            <div class="card-header">
+                                <h3>文件监控</h3>
+                                <i class="ri-file-list-3-line"></i>
+                            </div>
+                            <div class="card-content">
+                                <div class="file-monitor-item">
+                                    <div class="file-info">
+                                        <i class="ri-code-s-slash-line"></i>
+                                        <span>main.py</span>
+                                    </div>
+                                    <div class="file-time">刚刚修改</div>
+                                </div>
+                                <div class="file-monitor-item">
+                                    <div class="file-info">
+                                        <i class="ri-file-text-line"></i>
+                                        <span>data.csv</span>
+                                    </div>
+                                    <div class="file-time">2分钟前</div>
+                                </div>
+                                <div class="file-monitor-item">
+                                    <div class="file-info">
+                                        <i class="ri-image-line"></i>
+                                        <span>chart.png</span>
+                                    </div>
+                                    <div class="file-time">5分钟前</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="monitor-card">
+                            <div class="card-header">
+                                <h3>错误日志</h3>
+                                <i class="ri-bug-line"></i>
+                            </div>
+                            <div class="card-content">
+                                <div class="log-item error">
+                                    <div class="log-time">10:25</div>
+                                    <div class="log-message">ImportError: No module named 'pandas'</div>
+                                </div>
+                                <div class="log-item warning">
+                                    <div class="log-time">10:18</div>
+                                    <div class="log-message">Memory usage warning: 85%</div>
+                                </div>
+                                <div class="log-item info">
+                                    <div class="log-time">10:10</div>
+                                    <div class="log-message">Experiment completed successfully</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 文件管理界面 -->
+            <section id="files" class="content-section">
+                <header class="section-header">
+                    <h2>文件管理</h2>
+                    <div class="header-actions">
+                        <button class="btn-icon" title="新建文件">
+                            <i class="ri-file-add-line"></i>
+                        </button>
+                        <button class="btn-icon" title="新建文件夹">
+                            <i class="ri-folder-add-line"></i>
+                        </button>
+                        <button class="btn-icon" title="上传文件">
+                            <i class="ri-upload-2-line"></i>
+                        </button>
+                    </div>
+                </header>
+                <div class="files-container">
+                    <div class="files-sidebar">
+                        <div class="location-path">
+                            <i class="ri-hard-drive-2-line"></i>
+                            <span>/home/user/experiments</span>
+                        </div>
+                        <div class="folder-tree">
+                            <div class="tree-item expanded">
+                                <div class="tree-item-content">
+                                    <i class="ri-folder-open-line"></i>
+                                    <span>实验项目</span>
+                                </div>
+                                <div class="tree-children">
+                                    <div class="tree-item">
+                                        <div class="tree-item-content">
+                                            <i class="ri-folder-line"></i>
+                                            <span>数据分析</span>
+                                        </div>
+                                    </div>
+                                    <div class="tree-item">
+                                        <div class="tree-item-content">
+                                            <i class="ri-folder-line"></i>
+                                            <span>机器学习</span>
+                                        </div>
+                                    </div>
+                                    <div class="tree-item">
+                                        <div class="tree-item-content">
+                                            <i class="ri-folder-line"></i>
+                                            <span>Web开发</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="files-main">
+                        <div class="files-toolbar">
+                            <div class="view-toggle">
+                                <button class="btn-icon active" title="列表视图">
+                                    <i class="ri-list-unordered"></i>
+                                </button>
+                                <button class="btn-icon" title="网格视图">
+                                    <i class="ri-grid-fill"></i>
+                                </button>
+                            </div>
+                            <div class="search-box">
+                                <i class="ri-search-line"></i>
+                                <input type="text" placeholder="搜索文件...">
+                            </div>
+                        </div>
+                        <div class="files-list">
+                            <div class="file-item">
+                                <div class="file-icon">
+                                    <i class="ri-folder-line"></i>
+                                </div>
+                                <div class="file-info">
+                                    <div class="file-name">数据分析</div>
+                                    <div class="file-details">文件夹 • 2024-01-15</div>
+                                </div>
+                                <div class="file-actions">
+                                    <button class="btn-icon" title="重命名">
+                                        <i class="ri-edit-line"></i>
+                                    </button>
+                                    <button class="btn-icon" title="删除">
+                                        <i class="ri-delete-bin-line"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="file-item">
+                                <div class="file-icon">
+                                    <i class="ri-code-s-slash-line"></i>
+                                </div>
+                                <div class="file-info">
+                                    <div class="file-name">main.py</div>
+                                    <div class="file-details">Python文件 • 15.2KB • 2024-01-20</div>
+                                </div>
+                                <div class="file-actions">
+                                    <button class="btn-icon" title="编辑">
+                                        <i class="ri-edit-line"></i>
+                                    </button>
+                                    <button class="btn-icon" title="下载">
+                                        <i class="ri-download-line"></i>
+                                    </button>
+                                    <button class="btn-icon" title="删除">
+                                        <i class="ri-delete-bin-line"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="file-item">
+                                <div class="file-icon">
+                                    <i class="ri-file-text-line"></i>
+                                </div>
+                                <div class="file-info">
+                                    <div class="file-name">data.csv</div>
+                                    <div class="file-details">CSV文件 • 2.8MB • 2024-01-19</div>
+                                </div>
+                                <div class="file-actions">
+                                    <button class="btn-icon" title="预览">
+                                        <i class="ri-eye-line"></i>
+                                    </button>
+                                    <button class="btn-icon" title="下载">
+                                        <i class="ri-download-line"></i>
+                                    </button>
+                                    <button class="btn-icon" title="删除">
+                                        <i class="ri-delete-bin-line"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="file-item">
+                                <div class="file-icon">
+                                    <i class="ri-image-line"></i>
+                                </div>
+                                <div class="file-info">
+                                    <div class="file-name">result.png</div>
+                                    <div class="file-details">图片文件 • 456KB • 2024-01-18</div>
+                                </div>
+                                <div class="file-actions">
+                                    <button class="btn-icon" title="预览">
+                                        <i class="ri-eye-line"></i>
+                                    </button>
+                                    <button class="btn-icon" title="下载">
+                                        <i class="ri-download-line"></i>
+                                    </button>
+                                    <button class="btn-icon" title="删除">
+                                        <i class="ri-delete-bin-line"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 历史记录界面 -->
+            <section id="history" class="content-section">
+                <header class="section-header">
+                    <h2>历史记录</h2>
+                    <div class="header-actions">
+                        <button class="btn-icon" title="筛选">
+                            <i class="ri-filter-3-line"></i>
+                        </button>
+                        <button class="btn-icon" title="导出">
+                            <i class="ri-download-2-line"></i>
+                        </button>
+                    </div>
+                </header>
+                <div class="history-container">
+                    <div class="history-filters">
+                        <div class="filter-group">
+                            <label>时间范围</label>
+                            <select>
+                                <option>最近7天</option>
+                                <option>最近30天</option>
+                                <option>最近3个月</option>
+                                <option>全部时间</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>类型</label>
+                            <select>
+                                <option>全部</option>
+                                <option>对话记录</option>
+                                <option>错误诊断</option>
+                                <option>文件操作</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="history-list">
+                        <div class="history-item">
+                            <div class="history-icon">
+                                <i class="ri-chat-3-line"></i>
+                            </div>
+                            <div class="history-content">
+                                <div class="history-title">Python代码错误诊断</div>
+                                <div class="history-description">解决了ImportError: No module named 'pandas'的问题</div>
+                                <div class="history-meta">
+                                    <span class="history-time">2024-01-20 10:30</span>
+                                    <span class="history-tag">错误诊断</span>
+                                </div>
+                            </div>
+                            <div class="history-actions">
+                                <button class="btn-icon" title="查看详情">
+                                    <i class="ri-eye-line"></i>
+                                </button>
+                                <button class="btn-icon" title="收藏">
+                                    <i class="ri-star-line"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="history-item">
+                            <div class="history-icon">
+                                <i class="ri-file-code-line"></i>
+                            </div>
+                            <div class="history-content">
+                                <div class="history-title">数据分析脚本优化</div>
+                                <div class="history-description">优化了数据处理算法，提升性能30%</div>
+                                <div class="history-meta">
+                                    <span class="history-time">2024-01-19 15:45</span>
+                                    <span class="history-tag">代码优化</span>
+                                </div>
+                            </div>
+                            <div class="history-actions">
+                                <button class="btn-icon" title="查看详情">
+                                    <i class="ri-eye-line"></i>
+                                </button>
+                                <button class="btn-icon" title="收藏">
+                                    <i class="ri-star-line"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="history-item">
+                            <div class="history-icon">
+                                <i class="ri-bug-line"></i>
+                            </div>
+                            <div class="history-content">
+                                <div class="history-title">内存泄漏问题解决</div>
+                                <div class="history-description">识别并修复了机器学习训练中的内存泄漏</div>
+                                <div class="history-meta">
+                                    <span class="history-time">2024-01-18 09:20</span>
+                                    <span class="history-tag">问题解决</span>
+                                </div>
+                            </div>
+                            <div class="history-actions">
+                                <button class="btn-icon" title="查看详情">
+                                    <i class="ri-eye-line"></i>
+                                </button>
+                                <button class="btn-icon" title="收藏">
+                                    <i class="ri-star-fill"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 设置界面 -->
+            <section id="settings" class="content-section">
+                <header class="section-header">
+                    <h2>设置</h2>
+                    <div class="header-actions">
+                        <button class="btn-icon" title="重置设置">
+                            <i class="ri-refresh-line"></i>
+                        </button>
+                    </div>
+                </header>
+                <div class="settings-container">
+                    <div class="settings-sidebar">
+                        <div class="settings-nav">
+                            <div class="settings-nav-item active" data-settings-tab="general">
+                                <i class="ri-settings-3-line"></i>
+                                <span>常规设置</span>
+                            </div>
+                            <div class="settings-nav-item" data-settings-tab="ai">
+                                <i class="ri-robot-line"></i>
+                                <span>AI配置</span>
+                            </div>
+                            <div class="settings-nav-item" data-settings-tab="appearance">
+                                <i class="ri-palette-line"></i>
+                                <span>外观主题</span>
+                            </div>
+                            <div class="settings-nav-item" data-settings-tab="notifications">
+                                <i class="ri-notification-3-line"></i>
+                                <span>通知设置</span>
+                            </div>
+                            <div class="settings-nav-item" data-settings-tab="privacy">
+                                <i class="ri-shield-check-line"></i>
+                                <span>隐私安全</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="settings-main">
+                        <div class="settings-content">
+                            <!-- 常规设置 -->
+                            <div id="general" class="settings-panel active">
+                                <h3>常规设置</h3>
+                                <div class="setting-group">
+                                    <label>语言</label>
+                                    <select>
+                                        <option>简体中文</option>
+                                        <option>English</option>
+                                    </select>
+                                </div>
+                                <div class="setting-group">
+                                    <label>默认工作目录</label>
+                                    <div class="input-with-button">
+                                        <input type="text" value="/home/user/experiments">
+                                        <button class="btn-secondary">浏览</button>
+                                    </div>
+                                </div>
+                                <div class="setting-group">
+                                    <label>自动保存间隔</label>
+                                    <select>
+                                        <option>每5分钟</option>
+                                        <option>每10分钟</option>
+                                        <option>每30分钟</option>
+                                        <option>禁用</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- AI配置 -->
+                            <div id="ai" class="settings-panel">
+                                <h3>AI配置</h3>
+                                <div class="setting-group">
+                                    <label>AI模型</label>
+                                    <select>
+                                        <option>Qwen-Plus</option>
+                                        <option>Qwen-Turbo</option>
+                                        <option>GPT-4</option>
+                                        <option>Claude-3</option>
+                                    </select>
+                                </div>
+                                <div class="setting-group">
+                                    <label>响应温度</label>
+                                    <div class="slider-container">
+                                        <input type="range" min="0" max="100" value="70">
+                                        <span class="slider-value">0.7</span>
+                                    </div>
+                                </div>
+                                <div class="setting-group">
+                                    <label>最大响应长度</label>
+                                    <select>
+                                        <option>1000 tokens</option>
+                                        <option>2000 tokens</option>
+                                        <option>4000 tokens</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- 外观主题 -->
+                            <div id="appearance" class="settings-panel">
+                                <h3>外观主题</h3>
+                                <div class="setting-group">
+                                    <label>主题模式</label>
+                                    <div class="theme-options">
+                                        <div class="theme-option active">
+                                            <div class="theme-preview light"></div>
+                                            <span>浅色</span>
+                                        </div>
+                                        <div class="theme-option">
+                                            <div class="theme-preview dark"></div>
+                                            <span>深色</span>
+                                        </div>
+                                        <div class="theme-option">
+                                            <div class="theme-preview auto"></div>
+                                            <span>跟随系统</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="setting-group">
+                                    <label>字体大小</label>
+                                    <div class="font-size-controls">
+                                        <button class="btn-icon">
+                                            <i class="ri-subtract-line"></i>
+                                        </button>
+                                        <span class="font-size-value">14px</span>
+                                        <button class="btn-icon">
+                                            <i class="ri-add-line"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 通知设置 -->
+                            <div id="notifications" class="settings-panel">
+                                <h3>通知设置</h3>
+                                <div class="setting-group">
+                                    <label>桌面通知</label>
+                                    <div class="toggle-switch">
+                                        <input type="checkbox" id="desktop-notifications" checked>
+                                        <label for="desktop-notifications"></label>
+                                    </div>
+                                </div>
+                                <div class="setting-group">
+                                    <label>错误提醒</label>
+                                    <div class="toggle-switch">
+                                        <input type="checkbox" id="error-alerts" checked>
+                                        <label for="error-alerts"></label>
+                                    </div>
+                                </div>
+                                <div class="setting-group">
+                                    <label>完成提醒</label>
+                                    <div class="toggle-switch">
+                                        <input type="checkbox" id="completion-alerts">
+                                        <label for="completion-alerts"></label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 隐私安全 -->
+                            <div id="privacy" class="settings-panel">
+                                <h3>隐私安全</h3>
+                                <div class="setting-group">
+                                    <label>数据收集</label>
+                                    <div class="toggle-switch">
+                                        <input type="checkbox" id="data-collection">
+                                        <label for="data-collection"></label>
+                                    </div>
+                                </div>
+                                <div class="setting-group">
+                                    <label>使用分析</label>
+                                    <div class="toggle-switch">
+                                        <input type="checkbox" id="usage-analytics">
+                                        <label for="usage-analytics"></label>
+                                    </div>
+                                </div>
+                                <div class="setting-group">
+                                    <label>自动清理历史记录</label>
+                                    <select>
+                                        <option>7天后</option>
+                                        <option>30天后</option>
+                                        <option>90天后</option>
+                                        <option>从不</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="settings-footer">
+                            <button class="btn-secondary">取消</button>
+                            <button class="btn-primary">保存设置</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Markdown和数学公式渲染库 -->
+    <script src="https://cdn.jsdelivr.net/npm/marked@9.1.6/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
